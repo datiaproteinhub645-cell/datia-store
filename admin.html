@@ -30,7 +30,7 @@ const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);s
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const D={products:[],bundles:[],recipes:[],orders:[],requests:[],coupons:[],goals:[],costs:{}};let sp='7',S={},tab='products',subs=[],oq='',os='',ot='orders',od='today',oh=false;
-const TABS=['summary','products','orders','stock','bundles','goals','recipes','offers','settings'];
+const TABS=['summary','products','orders','stock','bundles','bestsellers','goals','recipes','offers','settings'];
 $('#lf').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),L=JSON.parse(localStorage.getItem('lf')||'{"n":0,"t":0}'),rec=Date.now()-L.t<300000;if(L.n>=5&&rec){$('#le').textContent='Too many attempts. Wait 5 minutes.';return}
  try{sessionStorage.fresh='1';sessionStorage.adm='1';await signInWithEmailAndPassword(auth,ADMIN_EMAIL,f.get('p'));localStorage.removeItem('lf')}catch{sessionStorage.removeItem('fresh');sessionStorage.removeItem('adm');localStorage.setItem('lf',JSON.stringify({n:(rec?L.n:0)+1,t:Date.now()}));$('#le').textContent='Wrong password.'}};
 let idle;const bump=()=>{clearTimeout(idle);if(auth.currentUser)idle=setTimeout(()=>signOut(auth),1800000)};['click','keydown','touchstart','mousemove','scroll'].forEach(ev=>addEventListener(ev,bump,{passive:true}));
@@ -50,7 +50,7 @@ onAuthStateChanged(auth,async u=>{subs.forEach(f=>f());subs=[];if(u&&!sessionSto
  subs.push(onSnapshot(doc(db,'settings','main'),d=>{S=d.data()||{};assets().catch(()=>{});if(S.storeName){$('#hn').innerHTML=(/^https:/.test(S.logoUrl||'')?`<img src="${esc(S.logoUrl)}" alt=""> `:'')+esc(S.storeName)+' · Admin';$('#lname').textContent=S.storeName;document.title='Admin · '+S.storeName}if(S.logoUrl)$('#fav').href=S.logoUrl;if(tab==='settings')render()}));
  render()});
 function render(){if(!$('#v'))return;const nNew=D.orders.filter(o=>o.status==='New').length;$('#tabs').innerHTML=TABS.map(t=>`<button class="${t===tab?'on':'ghost'}" data-t="${t}">${t[0].toUpperCase()+t.slice(1)}${t==='orders'&&nNew?` (${nNew})`:''}</button>`).join('');
- if($('#dlg')?.open)return;({goals:vGoals,summary:vSummary,offers:vOffers,products:vProducts,orders:vOrders,stock:vStock,bundles:vBundles,recipes:vRecipes,settings:vSettings})[tab]()}
+ if($('#dlg')?.open)return;({bestsellers:vBest,goals:vGoals,summary:vSummary,offers:vOffers,products:vProducts,orders:vOrders,stock:vStock,bundles:vBundles,recipes:vRecipes,settings:vSettings})[tab]()}
 async function upload(file){const f=new FormData();f.append('file',file);f.append('upload_preset',CLOUDINARY.preset);
  const r=await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY.cloudName}/image/upload`,{method:'POST',body:f});const j=await r.json();if(!j.secure_url)throw new Error(j.error?.message||'Upload failed');return j.secure_url}
 const seen={};
@@ -174,6 +174,9 @@ function vSummary(){const ok=D.orders.filter(o=>o.status!=='Cancelled'),by=k=>ok
   if(e.target.id==='dday'&&confirm(`Delete ALL ${all.length} orders on ${sd}? This cannot be undone and stock is not changed.`))for(let i=0;i<all.length;i+=400){const b=writeBatch(db);all.slice(i,i+400).forEach(o=>b.delete(doc(db,'orders',o.id)));await b.commit()}}}
 const nrm=s=>String(s||'').toLowerCase().replace(/\s+/g,' ').trim();
 function goalPids(t){const bad=[],ids=[];lines(t).forEach(n=>{const k=nrm(n);let p=D.products.find(p=>nrm(p.name)===k);if(!p){const m=D.products.filter(p=>nrm(p.name).includes(k));if(m.length===1)p=m[0]}if(p){if(!ids.includes(p.id))ids.push(p.id)}else bad.push(n)});if(bad.length)throw new Error('Product not found: '+bad.join(', ')+'. Type the name exactly as in Products.');return ids}
+function vBest(){const n=D.products.filter(p=>p.bestseller).length;
+ $('#v').innerHTML=`<h2>Choose bestsellers</h2><p class="mut">Tick the items to show under Bestsellers on your store. ${n} selected. Saves instantly.</p><div class="grid ord">${D.products.map(p=>`<label class="card" style="flex-direction:row;align-items:center;gap:14px;cursor:pointer"><input type="checkbox" data-b="${p.id}" ${p.bestseller?'checked':''} style="width:28px;height:28px;min-height:0;padding:0;flex:none"><span><b>${esc(p.name)}</b><br><span class="mut">${esc(p.category)} · Rs ${esc(p.price)}</span></span></label>`).join('')||'<div class="msg">No products yet.</div>'}</div>`;
+ $('#v').onchange=async e=>{const id=e.target.dataset.b;if(!id)return;try{await updateDoc(doc(db,'products',id),{bestseller:e.target.checked})}catch{toast('Could not save. Publish the latest Firestore rules and sign in as admin.')}}}
 function vGoals(){const GF=[{k:'name',l:'Goal name (e.g. Muscle Gain)'},{k:'image',l:'Picture (optional)',t:'img',o:1},{k:'ptxt',l:'Products in this goal, one name per line',t:'area',v:g=>(g?.pids||[]).map(id=>D.products.find(p=>p.id===id)?.name||'').filter(Boolean).join('\n')}];
  const ed=g=>editor('goals',GF,g,f=>({name:f.name,image:/^https:\/\//.test(f.image||'')?f.image:'',pids:goalPids(f.ptxt)}));
  list('goals','Goals (add 5 to 6)',g=>`<span>${esc(g.name)}<br><span class="mut">${(g.pids||[]).length} products</span></span>`,()=>ed(null),ed)}

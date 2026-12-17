@@ -44,7 +44,7 @@ onSnapshot(collection(db,'goals'),s=>{G=s.docs.map(d=>({id:d.id,...d.data()}));d
 const pc=(p,extra='')=>{const out=p.stock<=0,low=!out&&p.stock<=(S.lowStock??5);
  return `<div class="card ${out?'out':''}">${out?'<span class="badge">Out of stock</span>':''}<img loading="lazy" src="${url(p.image)}" alt="${esc(p.name)}" data-g="${p.id}" style="cursor:pointer"><b>${esc(p.name)}</b><span class="mut">${esc(p.category)}</span><span class="price">${money(p.price)}</span>${low?`<span class="low">Only ${p.stock} left</span>`:''}<button class="btn" data-add="p:${p.id}" ${out?'disabled':''}>Add to cart</button></div>`};
 function draw(){
- const best=[...P].filter(p=>p.stock>0&&(p.bestseller||p.sold>0)).sort((a,b)=>(b.bestseller?1:0)-(a.bestseller?1:0)||(b.sold||0)-(a.sold||0)).slice(0,6);
+ const best=[...P].filter(p=>p.stock>0&&p.bestseller).sort((a,b)=>(b.sold||0)-(a.sold||0));
  $('#best').innerHTML=best.length?`<h2>Bestsellers</h2><div class="grid">${best.map(pc).join('')}</div>`:'';
  $('#bundles').innerHTML=B.length?`<h2>Bundles</h2><div class="grid">${B.map(b=>{const its=(b.items||[]).map(i=>({...i,p:P.find(p=>p.id===i.pid)}));const full=its.reduce((s,i)=>s+(i.p?i.p.price*i.qty:0),0);const sv=full-b.price;
   return `<div class="card"><b>${esc(b.name)}</b><span class="mut">${its.map(i=>esc(i.p?.name||'?')+' ×'+i.qty).join('<br>')}</span><span class="price">${money(b.price)}</span>${sv>0?`<span class="low">Save ${money(sv)}</span>`:''}<button class="btn" data-add="b:${b.id}">Add bundle to cart</button></div>`}).join('')}</div>`:'';
