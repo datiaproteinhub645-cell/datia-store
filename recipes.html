@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recipes</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Black+Ops+One&display=swap"><link rel="stylesheet" href="style.css"></head><body>
+<div class="top"><div class="tk" id="tk"><span>Order in minutes on WhatsApp</span></div></div>
+<header><a class="logo" href="index.html" id="logo">DATIA PROTEIN HUB</a><nav><a href="index.html">Shop</a><a class="rq" href="index.html#request">Request item</a></nav></header>
+<main id="m"><div class="msg">Loading…</div></main><footer id="foot">DATIA PROTEIN HUB</footer>
+<script type="module">
+import {firebaseConfig} from './config.js';
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {getFirestore,collection,doc,onSnapshot} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+const db=getFirestore(initializeApp(firebaseConfig));let R=[];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function tick(a){const t=String(a||'Order in minutes on WhatsApp').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,4),h=t.map(x=>`<span>${esc(x)}</span>`).join('').repeat(4),e=document.getElementById('tk');if(!e)return;e.innerHTML=h+h;e.style.animationDuration=Math.max(25,t.join('').length*.6)+'s'}
+const url=u=>/^https:\/\//.test(u||'')?esc(u):'';
+onSnapshot(doc(db,'settings','main'),d=>{const s=d.data()||{};tick(s.announce);if(!s.storeName)return;document.title='Recipes · '+s.storeName;
+ document.getElementById('logo').innerHTML=(url(s.logoUrl)?`<img src="${url(s.logoUrl)}" alt=""> `:'')+esc(s.storeName);document.getElementById('foot').innerHTML=(url(s.logoUrl)?`<img src="${url(s.logoUrl)}" alt="" style="height:28px;vertical-align:middle"> `:'')+'© '+esc(s.storeName)});
+onSnapshot(collection(db,'recipes'),s=>{R=s.docs.map(d=>({id:d.id,...d.data()}));show()},()=>document.getElementById('m').innerHTML='<div class="msg err">Could not load recipes.</div>');
+addEventListener('hashchange',show);
+function show(){const m=document.getElementById('m'),r=R.find(x=>x.id===location.hash.slice(1));
+ if(r){const mac=[['Calories',r.calories],['Carbs',r.carbs],['Fats',r.fats]].filter(x=>x[1]!==''&&x[1]!=null);
+  m.innerHTML=`<a href="#">← All recipes</a><h1>${esc(r.title)}</h1>${url(r.image)?`<img src="${url(r.image)}" alt="" style="border-radius:16px;max-height:320px">`:''}
+  <p class="price">Protein per serving: ${esc(r.protein)} g ${mac.map(x=>` · ${x[0]}: ${esc(x[1])}${x[0]==='Calories'?'':' g'}`).join('')}</p>
+  <h2>Ingredients</h2><ul>${(r.ingredients||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
+  <h2>Preparation</h2><ol>${(r.steps||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ol>`;return}
+ m.innerHTML=R.length?`<h1>Recipes</h1><div class="grid">${R.map(r=>`<a class="card" href="#${r.id}" style="text-decoration:none;color:inherit"><img loading="lazy" src="${url(r.image)}" alt=""><b>${esc(r.title)}</b><span class="price">${esc(r.protein)} g protein</span></a>`).join('')}</div>`:'<div class="msg">No recipes yet.</div>'}
+</script></body></html>

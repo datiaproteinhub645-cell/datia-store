@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function isAdmin() { return request.auth != null && request.auth.token.email == 'gangwanihimanshu1@gmail.com'; }
+    function d() { return request.resource.data; }
+    function str(v, n) { return v is string && v.size() > 0 && v.size() <= n; }
+
+    match /products/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+      // customers: only lower stock and raise sold by the same amount
+      allow update: if d().diff(resource.data).affectedKeys().hasOnly(['stock','sold'])
+        && d().stock is int && d().stock >= 0 && d().stock < resource.data.stock
+        && resource.data.stock - d().stock <= 500
+        && d().sold is int && d().sold - resource.data.sold == resource.data.stock - d().stock;
+    }
+    match /{coll}/{id} {
+      allow read: if coll in ['bundles','recipes','settings','coupons','goals'];
+      allow write: if isAdmin() && coll in ['bundles','recipes','settings','coupons','goals'];
+    }
+    match /adminSession/{id} { allow read, write: if isAdmin(); }
+    match /costs/{id} { allow read, write: if isAdmin(); }
+    match /loyalty/{id} {
+      allow get: if true;
+      allow list, write: if isAdmin();
+    }
+    match /orders/{id} {
+      allow read, update, delete: if isAdmin();
+      allow create: if d().keys().hasOnly(['name','phone','address','notes','items','total','discount','coupon','pointsUsed','status','orderNo','createdAt'])
+        && str(d().name,100) && str(d().phone,30) && str(d().address,300)
+        && (!('notes' in d()) || (d().notes is string && d().notes.size() <= 500))
+        && d().items is list && d().items.size() > 0 && d().items.size() <= 50
+        && d().total is number && d().total >= 0 && d().total <= 10000000
+        && (!('discount' in d()) || (d().discount is number && d().discount >= 0))
+        && (!('pointsUsed' in d()) || (d().pointsUsed is int && d().pointsUsed >= 0 && d().pointsUsed <= 100000))
+        && d().status == 'New' && str(d().orderNo,20) && d().createdAt == request.time;
+    }
+    match /requests/{id} {
+      allow read, update, delete: if isAdmin();
+      allow create: if d().keys().hasOnly(['name','phone','item','createdAt'])
+        && str(d().name,100) && str(d().phone,30) && str(d().item,200) && d().createdAt == request.time;
+    }
+  }
+}
