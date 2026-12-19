@@ -2,12 +2,12 @@
 <title>DATIA PROTEIN HUB</title><link rel="icon" id="fav" href="data:,"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Oswald:wght@500;700&family=Black+Ops+One&display=swap"><style>[hidden]{display:none!important}</style><link rel="stylesheet" href="style.css?v=4"></head><body>
 <div class="top"><div class="tk" id="tk"><span>Order in minutes on WhatsApp</span></div></div>
 <div class="brand"><a class="logo" href="index.html" id="logo"><span class="rl mono">D</span><span class="nm">DATIA PROTEIN HUB</span></a></div>
-<nav class="navrow"><a class="rq" href="recipes.html">Recipes</a><button class="rq ref" data-ref="1">Refer a friend</button><button class="rq" id="rqBtn">Request item</button></nav>
+<nav class="navrow"><a class="rq" href="recipes.html">Recipes</a><button class="rq ref" data-ref="1" style="display:none">Refer a friend</button><button class="rq" id="rqBtn">Request item</button></nav>
 <main>
 <section class="hero" id="hero"><div class="plate" aria-hidden="true"></div><img class="hc" id="hc" alt="" hidden><h1>Fuel your<br><em>next level.</em></h1><p>Genuine supplements, ready bundles and simple recipes. Order in minutes on WhatsApp.</p><a class="wbtn" href="#products">Shop now</a> <a class="wbtn ol" href="#goals">Shop by goal</a></section>
 <div class="gift" id="gift" hidden><div><b id="gT"></b><br><span class="mut">Taken off your total automatically. Valid on your first order only.</span></div></div>
 <div class="trust"><span>Order on WhatsApp</span><span>Genuine supplements</span><span>Simple protein recipes</span></div>
-<section class="refer"><div><b id="rfT">Refer a friend, get Rs 50 off</b><span id="rfS">Your friend saves Rs 50 on their first order. You earn Rs 50 too.</span></div><button class="wbtn" data-ref="1">Copy invite link</button></section>
+<section class="refer" style="display:none"><div><b id="rfT">Refer a friend, get Rs 50 off</b><span id="rfS">Your friend saves Rs 50 on their first order. You earn Rs 50 too.</span></div><button class="wbtn" data-ref="1">Copy invite link</button></section>
 <h2 id="goals" hidden>Shop by goal</h2><div class="gl" id="gl"></div><div id="gv"></div>
 <input id="q" type="search" placeholder="Search products or categories" aria-label="Search">
 <div id="best"></div><div id="bundles"></div>
@@ -15,7 +15,7 @@
 <div id="none" class="msg" hidden>Can't find it? <button class="btn" data-rq="1">Request this item</button></div>
 </main>
 <footer id="foot">DATIA PROTEIN HUB</footer>
-<div class="bar" id="bar" hidden><span id="cnt"></span><span id="tot"></span></div>
+<div class="bar" id="bar" hidden style="display:none"><span id="cnt"></span><span id="tot"></span></div>
 <dialog id="gdlg"><div id="gbox"></div></dialog>
 <dialog id="rdlg"><h2 style="margin-top:0">Request an item</h2><p class="mut">Tell us what you need and we will reply on WhatsApp.</p>
 <form id="req"><input name="name" placeholder="Your name" required maxlength="100" aria-label="Name"><br><br><input name="phone" placeholder="Phone" required maxlength="30" aria-label="Phone"><br><br><input name="item" placeholder="Item you want" required maxlength="200" aria-label="Item"><br><br><div class="row"><button type="button" class="ghost" data-rc="1">Cancel</button><button class="btn">Send request</button></div></form></dialog>
@@ -47,10 +47,10 @@ function tick(a){const t=String(a||'Order in minutes on WhatsApp').split('\n').m
 const money=n=>'Rs '+Number(n).toLocaleString();
 const priceH=p=>p.mrp>p.price?`<span class="price">${money(p.price)} <s class="mrp">${money(p.mrp)}</s> <em class="off">${Math.round((p.mrp-p.price)/p.mrp*100)}% off</em></span>`:`<span class="price">${money(p.price)}</span>`;
 const wa=(t,n=S.whatsapp)=>window.open(`https://wa.me/${String(n).replace(/\D/g,'')}?text=${encodeURIComponent(t)}`,'_blank');
-onSnapshot(doc(db,'settings','main'),d=>{S={...S,...(d.data()||{})};if($('#rfT')){$('#rfT').textContent=RA()>0?`Refer a friend, get Rs ${RA()} off`:'Refer a friend';$('#rfS').textContent=`Your friend saves Rs ${RA()} on their first order. You earn Rs ${RA()} too.`;$('.refer').hidden=!(RA()>0);document.querySelectorAll('.rq.ref').forEach(b=>b.hidden=!(RA()>0))}document.title=S.storeName;tick(S.announce);{const hc=/^https:\/\/[^\s"'()]+$/.test(S.heroCut||'')?S.heroCut:'';if(hc)$('#hc').src=hc;$('#hc').hidden=!hc;$('#hero').classList.toggle('hasc',!!hc)}
+onSnapshot(doc(db,'settings','main'),d=>{S={...S,...(d.data()||{})};if($('#rfT')){$('#rfT').textContent=RA()>0?`Refer a friend, get Rs ${RA()} off`:'Refer a friend';$('#rfS').textContent=`Your friend saves Rs ${RA()} on their first order. You earn Rs ${RA()} too.`;{const on=RA()>0;$('.refer').style.display=on?'':'none';document.querySelectorAll('.rq.ref').forEach(b=>b.style.display=on?'':'none')}}document.title=S.storeName;tick(S.announce);{const hc=/^https:\/\/[^\s"'()]+$/.test(S.heroCut||'')?S.heroCut:'';if(hc)$('#hc').src=hc;$('#hc').hidden=!hc;$('#hero').classList.toggle('hasc',!!hc)}
  {const hs=String(S.heroUrl||'').split('\n').filter(u=>/^https:\/\/[^\s"'()]+$/.test(u));$('#hero').style.background=hs.length?`linear-gradient(90deg,#000e,#0005),url("${hs[Math.floor(heroPick*hs.length)]}") center/cover`:''}
  const l=S.logoUrl&&url(S.logoUrl);$('#logo').innerHTML=(l?`<img class="rl" src="${l}" alt="">`:`<span class="rl mono">${esc((S.storeName||'D')[0])}</span>`)+`<span class="nm">${esc(S.storeName)}</span>`;
- if(l)$('#fav').href=S.logoUrl;$('#foot').innerHTML=(l?`<img src="${l}" alt="" style="height:28px;vertical-align:middle"> `:'')+'© '+esc(S.storeName);draw()});
+ if(l)$('#fav').href=S.logoUrl;$('#foot').innerHTML=(l?`<img src="${l}" alt="" style="height:28px;vertical-align:middle"> `:'')+'© '+esc(S.storeName)+' · v4';draw()});
 onSnapshot(collection(db,'products'),s=>{P=s.docs.map(d=>({id:d.id,...d.data()}));draw()},e=>$('#list').innerHTML='<div class="msg err">Could not load products. Check config.js and rules.</div>');
 onSnapshot(collection(db,'bundles'),s=>{B=s.docs.map(d=>({id:d.id,...d.data()}));draw()});
 onSnapshot(collection(db,'coupons'),s=>{CP=s.docs.map(d=>({type:'percent',value:d.data().percent,min:0,...d.data()}))});
@@ -71,7 +71,7 @@ function draw(){
  const f=P.filter(p=>(cat==='All'||p.category===cat)&&(brand==='All'||p.brand===brand)&&(p.name+' '+p.category).toLowerCase().includes(q));
  $('#list').innerHTML=f.length?f.map(pc).join(''):(P.length?'':'<div class="msg">No products yet.</div>');
  $('#none').hidden=!(q&&!f.length);
- const lines=cartLines(),n=lines.reduce((s,l)=>s+l.qty,0);$('#bar').hidden=!n;$('#cnt').textContent=n+' item'+(n>1?'s':'');{const st=lines.reduce((s,l)=>s+l.qty*l.price,0),r=rdis(st);$('#tot').innerHTML=(r?`<s class="mrp">${money(st)}</s> `:'')+money(st-r)};
+ const lines=cartLines(),n=lines.reduce((s,l)=>s+l.qty,0);{const bb=$('#bar');bb.hidden=!n;bb.style.display=n?'':'none'}$('#cnt').textContent=n+' item'+(n>1?'s':'');{const st=lines.reduce((s,l)=>s+l.qty*l.price,0),r=rdis(st);$('#tot').innerHTML=(r?`<s class="mrp">${money(st)}</s> `:'')+money(st-r)};
 }
 function cartLines(){return Object.entries(cart).map(([k,qty])=>{const[t,id]=k.split(':');const o=(t==='p'?P:B).find(x=>x.id===id);return o?{k,t,id,qty,name:o.name,price:o.price,o}:null}).filter(Boolean)}
 const maxQty=l=>l.t==='p'?l.o.stock:99;
