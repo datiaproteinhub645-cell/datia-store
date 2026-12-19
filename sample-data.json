@@ -1,0 +1,7 @@
+{"bundles":[
+{"name":"Basic Plan","description":"Daily essentials to get started.","price":3399,"items":[{"id":1,"qty":1},{"id":3,"qty":1},{"id":6,"qty":1}]},
+{"name":"Gaining Bundle","description":"Build size with a gainer, whey and creatine.","price":5799,"items":[{"id":4,"qty":1},{"id":2,"qty":1},{"id":1,"qty":1}]},
+{"name":"Weight Loss Bundle","description":"Lean protein plus green tea and omega-3.","price":3299,"items":[{"id":1,"qty":1},{"id":7,"qty":1},{"id":6,"qty":1}]}],
+"recipes":[
+{"title":"Protein Oats Bowl","servings":"1 bowl","protein":40,"calories":580,"carbs":73,"fats":16,"ingredients":["50 g rolled oats","1 scoop (30 g) whey protein","250 ml toned milk","1 medium banana (100 g)","10 g almonds, chopped"],"steps":["Add the oats and milk to a pot and heat on medium for 4 minutes, stirring, until thick.","Take the pot off the heat and let it cool for 1 minute so the protein does not clump.","Stir in the whey protein until smooth.","Pour into a bowl and top with sliced banana and almonds."]},
+{"title":"Peanut Banana Protein Shake","servings":"1 glass (about 400 ml)","protein":39,"calories":455,"carbs":43,"fats":16,"ingredients":["1 scoop (30 g) whey protein","300 ml cold toned milk","1 medium banana (100 g)","1 tbsp (16 g) peanut butter","4 ice cubes"],"steps":["Peel the banana and break it into pieces.","Add milk, banana, peanut butter, whey protein and ice to a blender.","Blend for 40 seconds until smooth.","Pour into a glass and drink right away."]}]}
