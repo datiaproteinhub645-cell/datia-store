@@ -24,15 +24,21 @@ service cloud.firestore {
       allow get: if true;
       allow list, write: if isAdmin();
     }
+    match /customers/{id} {
+      allow get: if true;
+      allow list, update, delete: if isAdmin();
+      allow create: if isAdmin() || (d().keys().hasOnly(['createdAt']) && d().createdAt == request.time);
+    }
     match /orders/{id} {
       allow read, update, delete: if isAdmin();
-      allow create: if d().keys().hasOnly(['name','phone','address','notes','items','total','discount','coupon','pointsUsed','status','orderNo','createdAt'])
+      allow create: if d().keys().hasOnly(['name','phone','address','notes','items','total','discount','coupon','pointsUsed','status','orderNo','createdAt','ref'])
         && str(d().name,100) && str(d().phone,30) && str(d().address,300)
         && (!('notes' in d()) || (d().notes is string && d().notes.size() <= 500))
         && d().items is list && d().items.size() > 0 && d().items.size() <= 50
         && d().total is number && d().total >= 0 && d().total <= 10000000
         && (!('discount' in d()) || (d().discount is number && d().discount >= 0))
         && (!('pointsUsed' in d()) || (d().pointsUsed is int && d().pointsUsed >= 0 && d().pointsUsed <= 100000))
+        && (!('ref' in d()) || (d().ref is string && d().ref.size() <= 15))
         && d().status == 'New' && str(d().orderNo,20) && d().createdAt == request.time;
     }
     match /requests/{id} {
