@@ -90,3 +90,5 @@ body{background:radial-gradient(900px 500px at 85% -10%,#ff5a1f22,transparent 60
 .gift{margin:14px 0;padding:14px 18px;border-radius:16px;border:1.5px dashed var(--acc);background:#ff5a1f14}.gift b{font:600 21px Oswald,sans-serif;color:var(--accd)}
 
 .mrp{color:var(--mut);font-weight:400;font-size:.8em;text-decoration:line-through}.bar .mrp{color:#111a}.off{font:600 12px Barlow,sans-serif;font-style:normal;color:#22c55e;white-space:nowrap}
+
+[hidden]{display:none!important}

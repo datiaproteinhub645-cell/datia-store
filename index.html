@@ -39,7 +39,7 @@ const mine=()=>String(U().phone||'').replace(/\D/g,'').slice(-10);
 let oldCust=false;const refOk=()=>{let u=0;try{u=localStorage.getItem('datia_refused')}catch{}return RA()>0&&REF()&&REF()!==mine()&&!u&&!oldCust};
 const rdis=r=>refOk()?Math.min(RA(),Math.max(0,r)):0;
 function toast(t){let e=$('#toast');if(!e){e=document.createElement('div');e.id='toast';e.className='toast';document.body.appendChild(e)}e.textContent=t;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,4000)}
-async function copyRef(){let m=mine();if(m.length<8){const p=prompt('Enter your phone number so we can credit your Rs '+RA()+' reward');m=String(p||'').replace(/\D/g,'').slice(-10);if(m.length>=8)saveU({phone:m})}
+async function copyRef(){if(!(RA()>0))return;let m=mine();if(m.length<8){const p=prompt('Enter your phone number so we can credit your Rs '+RA()+' reward');m=String(p||'').replace(/\D/g,'').slice(-10);if(m.length>=8)saveU({phone:m})}
  const l=location.origin+location.pathname.replace(/index\.html$/,'')+(m.length>=8?'?ref='+m:'');
  try{await navigator.clipboard.writeText(l)}catch{const t=document.createElement('textarea');t.value=l;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch{}t.remove()}
  toast(`Link copied! Your friend gets Rs ${RA()} off${m.length>=8?` and you earn Rs ${RA()} when they order.`:'.'}`)}
@@ -47,7 +47,7 @@ function tick(a){const t=String(a||'Order in minutes on WhatsApp').split('\n').m
 const money=n=>'Rs '+Number(n).toLocaleString();
 const priceH=p=>p.mrp>p.price?`<span class="price">${money(p.price)} <s class="mrp">${money(p.mrp)}</s> <em class="off">${Math.round((p.mrp-p.price)/p.mrp*100)}% off</em></span>`:`<span class="price">${money(p.price)}</span>`;
 const wa=(t,n=S.whatsapp)=>window.open(`https://wa.me/${String(n).replace(/\D/g,'')}?text=${encodeURIComponent(t)}`,'_blank');
-onSnapshot(doc(db,'settings','main'),d=>{S={...S,...(d.data()||{})};if($('#rfT')){$('#rfT').textContent=RA()>0?`Refer a friend, get Rs ${RA()} off`:'Refer a friend';$('#rfS').textContent=`Your friend saves Rs ${RA()} on their first order. You earn Rs ${RA()} too.`;$('.refer').hidden=!(RA()>0)}document.title=S.storeName;tick(S.announce);{const hc=/^https:\/\/[^\s"'()]+$/.test(S.heroCut||'')?S.heroCut:'';if(hc)$('#hc').src=hc;$('#hc').hidden=!hc;$('#hero').classList.toggle('hasc',!!hc)}
+onSnapshot(doc(db,'settings','main'),d=>{S={...S,...(d.data()||{})};if($('#rfT')){$('#rfT').textContent=RA()>0?`Refer a friend, get Rs ${RA()} off`:'Refer a friend';$('#rfS').textContent=`Your friend saves Rs ${RA()} on their first order. You earn Rs ${RA()} too.`;$('.refer').hidden=!(RA()>0);document.querySelectorAll('.rq.ref').forEach(b=>b.hidden=!(RA()>0))}document.title=S.storeName;tick(S.announce);{const hc=/^https:\/\/[^\s"'()]+$/.test(S.heroCut||'')?S.heroCut:'';if(hc)$('#hc').src=hc;$('#hc').hidden=!hc;$('#hero').classList.toggle('hasc',!!hc)}
  {const hs=String(S.heroUrl||'').split('\n').filter(u=>/^https:\/\/[^\s"'()]+$/.test(u));$('#hero').style.background=hs.length?`linear-gradient(90deg,#000e,#0005),url("${hs[Math.floor(heroPick*hs.length)]}") center/cover`:''}
  const l=S.logoUrl&&url(S.logoUrl);$('#logo').innerHTML=(l?`<img class="rl" src="${l}" alt="">`:`<span class="rl mono">${esc((S.storeName||'D')[0])}</span>`)+`<span class="nm">${esc(S.storeName)}</span>`;
  if(l)$('#fav').href=S.logoUrl;$('#foot').innerHTML=(l?`<img src="${l}" alt="" style="height:28px;vertical-align:middle"> `:'')+'© '+esc(S.storeName);draw()});
