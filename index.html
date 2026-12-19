@@ -1,0 +1,125 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DATIA PROTEIN HUB</title><link rel="icon" id="fav" href="data:,"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Oswald:wght@500;700&family=Black+Ops+One&display=swap"><style>[hidden]{display:none!important}</style><link rel="stylesheet" href="style.css?v=4"></head><body>
+<div class="top"><div class="tk" id="tk"><span>Order in minutes on WhatsApp</span></div></div>
+<div class="brand"><a class="logo" href="index.html" id="logo"><span class="rl mono">D</span><span class="nm">DATIA PROTEIN HUB</span></a></div>
+<nav class="navrow"><a class="rq" href="recipes.html">Recipes</a><button class="rq ref" data-ref="1" style="display:none">Refer a friend</button><button class="rq" id="rqBtn">Request item</button></nav>
+<main>
+<section class="hero" id="hero"><div class="plate" aria-hidden="true"></div><img class="hc" id="hc" alt="" hidden><h1>Fuel your<br><em>next level.</em></h1><p>Genuine supplements, ready bundles and simple recipes. Order in minutes on WhatsApp.</p><a class="wbtn" href="#products">Shop now</a> <a class="wbtn ol" href="#goals">Shop by goal</a></section>
+<div class="gift" id="gift" hidden><div><b id="gT"></b><br><span class="mut">Taken off your total automatically. Valid on your first order only.</span></div></div>
+<div class="trust"><span>Order on WhatsApp</span><span>Genuine supplements</span><span>Simple protein recipes</span></div>
+<section class="refer" style="display:none"><div><b id="rfT">Refer a friend, get Rs 50 off</b><span id="rfS">Your friend saves Rs 50 on their first order. You earn Rs 50 too.</span></div><button class="wbtn" data-ref="1">Copy invite link</button></section>
+<h2 id="goals" hidden>Shop by goal</h2><div class="gl" id="gl"></div><div id="gv"></div>
+<input id="q" type="search" placeholder="Search products or categories" aria-label="Search">
+<div id="best"></div><div id="bundles"></div>
+<h2 id="products">All products</h2><div class="tabs" id="tabs"></div><div class="tabs" id="btabs"></div><div class="grid" id="list"><div class="msg">Loading…</div></div>
+<div id="none" class="msg" hidden>Can't find it? <button class="btn" data-rq="1">Request this item</button></div>
+</main>
+<footer id="foot">DATIA PROTEIN HUB</footer>
+<div class="bar" id="bar" hidden style="display:none"><span id="cnt"></span><span id="tot"></span></div>
+<dialog id="gdlg"><div id="gbox"></div></dialog>
+<dialog id="rdlg"><h2 style="margin-top:0">Request an item</h2><p class="mut">Tell us what you need and we will reply on WhatsApp.</p>
+<form id="req"><input name="name" placeholder="Your name" required maxlength="100" aria-label="Name"><br><br><input name="phone" placeholder="Phone" required maxlength="30" aria-label="Phone"><br><br><input name="item" placeholder="Item you want" required maxlength="200" aria-label="Item"><br><br><div class="row"><button type="button" class="ghost" data-rc="1">Cancel</button><button class="btn">Send request</button></div></form></dialog>
+<dialog id="dlg"><div id="cartBox"></div></dialog>
+<script type="module">
+import {firebaseConfig} from './config.js';
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {getFirestore,collection,doc,onSnapshot,addDoc,getDoc,writeBatch,increment,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+const db=getFirestore(initializeApp(firebaseConfig));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=u=>/^https:\/\//.test(u||'')?esc(u):'';
+let P=[],B=[],S={storeName:'DATIA PROTEIN HUB',whatsapp:'',lowStock:5},cart={},cat='All',q='',brand='All',CP=[],coupon=null,G=[],goal=null,pts=0,usePts=false;
+const U=()=>{try{return JSON.parse(localStorage.getItem('datia_user'))||{}}catch{return{}}};
+const saveU=o=>{try{localStorage.setItem('datia_user',JSON.stringify({...U(),...o}))}catch{}};
+const heroPick=Math.random();
+const RA=()=>S.referAmount??50;
+const REF=()=>{try{return localStorage.getItem('datia_ref')||''}catch{return''}};
+try{const r=(new URLSearchParams(location.search).get('ref')||'').replace(/\D/g,'').slice(-10);if(r.length>=8)localStorage.setItem('datia_ref',r)}catch{}
+const mine=()=>String(U().phone||'').replace(/\D/g,'').slice(-10);
+let oldCust=false;const refOk=()=>{let u=0;try{u=localStorage.getItem('datia_refused')}catch{}return RA()>0&&REF()&&REF()!==mine()&&!u&&!oldCust};
+const rdis=r=>refOk()?Math.min(RA(),Math.max(0,r)):0;
+function toast(t){let e=$('#toast');if(!e){e=document.createElement('div');e.id='toast';e.className='toast';document.body.appendChild(e)}e.textContent=t;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,4000)}
+async function copyRef(){if(!(RA()>0))return;let m=mine();if(m.length<8){const p=prompt('Enter your phone number so we can credit your Rs '+RA()+' reward');m=String(p||'').replace(/\D/g,'').slice(-10);if(m.length>=8)saveU({phone:m})}
+ const l=location.origin+location.pathname.replace(/index\.html$/,'')+(m.length>=8?'?ref='+m:'');
+ try{await navigator.clipboard.writeText(l)}catch{const t=document.createElement('textarea');t.value=l;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch{}t.remove()}
+ toast(`Link copied! Your friend gets Rs ${RA()} off${m.length>=8?` and you earn Rs ${RA()} when they order.`:'.'}`)}
+function tick(a){const t=String(a||'Order in minutes on WhatsApp').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,4),h=t.map(x=>`<span>${esc(x)}</span>`).join('').repeat(4),e=document.getElementById('tk');if(!e)return;e.innerHTML=h+h;e.style.animationDuration=Math.max(25,t.join('').length*.6)+'s'}
+const money=n=>'Rs '+Number(n).toLocaleString();
+const priceH=p=>p.mrp>p.price?`<span class="price">${money(p.price)} <s class="mrp">${money(p.mrp)}</s> <em class="off">${Math.round((p.mrp-p.price)/p.mrp*100)}% off</em></span>`:`<span class="price">${money(p.price)}</span>`;
+const wa=(t,n=S.whatsapp)=>window.open(`https://wa.me/${String(n).replace(/\D/g,'')}?text=${encodeURIComponent(t)}`,'_blank');
+onSnapshot(doc(db,'settings','main'),d=>{S={...S,...(d.data()||{})};if($('#rfT')){$('#rfT').textContent=RA()>0?`Refer a friend, get Rs ${RA()} off`:'Refer a friend';$('#rfS').textContent=`Your friend saves Rs ${RA()} on their first order. You earn Rs ${RA()} too.`;{const on=RA()>0;$('.refer').style.display=on?'':'none';document.querySelectorAll('.rq.ref').forEach(b=>b.style.display=on?'':'none')}}document.title=S.storeName;tick(S.announce);{const hc=/^https:\/\/[^\s"'()]+$/.test(S.heroCut||'')?S.heroCut:'';if(hc)$('#hc').src=hc;$('#hc').hidden=!hc;$('#hero').classList.toggle('hasc',!!hc)}
+ {const hs=String(S.heroUrl||'').split('\n').filter(u=>/^https:\/\/[^\s"'()]+$/.test(u));$('#hero').style.background=hs.length?`linear-gradient(90deg,#000e,#0005),url("${hs[Math.floor(heroPick*hs.length)]}") center/cover`:''}
+ const l=S.logoUrl&&url(S.logoUrl);$('#logo').innerHTML=(l?`<img class="rl" src="${l}" alt="">`:`<span class="rl mono">${esc((S.storeName||'D')[0])}</span>`)+`<span class="nm">${esc(S.storeName)}</span>`;
+ if(l)$('#fav').href=S.logoUrl;$('#foot').innerHTML=(l?`<img src="${l}" alt="" style="height:28px;vertical-align:middle"> `:'')+'© '+esc(S.storeName)+' · v4';draw()});
+onSnapshot(collection(db,'products'),s=>{P=s.docs.map(d=>({id:d.id,...d.data()}));draw()},e=>$('#list').innerHTML='<div class="msg err">Could not load products. Check config.js and rules.</div>');
+onSnapshot(collection(db,'bundles'),s=>{B=s.docs.map(d=>({id:d.id,...d.data()}));draw()});
+onSnapshot(collection(db,'coupons'),s=>{CP=s.docs.map(d=>({type:'percent',value:d.data().percent,min:0,...d.data()}))});
+onSnapshot(collection(db,'goals'),s=>{G=s.docs.map(d=>({id:d.id,...d.data()}));draw()});
+const pc=(p,extra='')=>{const out=p.stock<=0,low=!out&&p.stock<=(S.lowStock??5);
+ return `<div class="card ${out?'out':''}">${out?'<span class="badge">Out of stock</span>':''}<img loading="lazy" src="${url(p.image)}" alt="${esc(p.name)}" data-g="${p.id}" style="cursor:pointer"><b>${esc(p.name)}</b><span class="mut">${esc(p.category)}</span>${priceH(p)}${low?`<span class="low">Only ${p.stock} left</span>`:''}<button class="btn" data-add="p:${p.id}" ${out?'disabled':''}>Add to cart</button></div>`};
+function draw(){
+ {const g=$('#gift');if(g){g.hidden=!refOk();$('#gT').textContent=`Your friend invited you: Rs ${RA()} off`}}
+ const best=[...P].filter(p=>p.stock>0&&(p.bestseller||p.sold>0)).sort((a,b)=>(b.bestseller?1:0)-(a.bestseller?1:0)||(b.sold||0)-(a.sold||0)).slice(0,6);
+ $('#best').innerHTML=best.length?`<h2>Bestsellers</h2><div class="grid">${best.map(pc).join('')}</div>`:'';
+ $('#bundles').innerHTML=B.length?`<h2>Bundles</h2><div class="grid">${B.map(b=>{const its=(b.items||[]).map(i=>({...i,p:P.find(p=>p.id===i.pid)}));const full=its.reduce((s,i)=>s+(i.p?i.p.price*i.qty:0),0);const sv=full-b.price;
+  return `<div class="card bun">${b.image?`<img loading="lazy" src="${url(b.image)}" alt="${esc(b.name)}">`:''}<b>${esc(b.name)}</b><span class="mut">${its.map(i=>esc(i.p?.name||'?')+' ×'+i.qty).join('<br>')}</span><span class="price">${money(b.price)}</span>${sv>0?`<span class="low">Save ${money(sv)}</span>`:''}<button class="btn" data-add="b:${b.id}">Add bundle to cart</button></div>`}).join('')}</div>`:'';
+ const cats=['All',...new Set(P.map(p=>p.category).filter(Boolean))];
+ $('#tabs').innerHTML=cats.map(c=>`<button class="${c===cat?'on':'ghost'}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+ $('#goals').hidden=!G.length;$('#gl').innerHTML=G.slice(0,6).map(g=>`<button class="gt" data-goal="${g.id}">${url(g.image)?`<img src="${url(g.image)}" alt="">`:''}<span>${esc(g.name)}</span></button>`).join('');
+ const gg=G.find(x=>x.id===goal);$('#gv').innerHTML=gg?`<h2>${esc(gg.name)}</h2><button class="ghost" data-goal="">← All goals</button><div class="grid" style="margin-top:10px">${(gg.pids||[]).map(id=>P.find(p=>p.id===id)).filter(Boolean).map(pc).join('')||'<div class="msg">No products yet.</div>'}</div>`:'';
+ const brands=[...new Set(P.map(p=>p.brand).filter(Boolean))];$('#btabs').innerHTML=brands.length?['All',...brands].map(b=>`<button class="${b===brand?'on':'ghost'}" data-brand="${esc(b)}">${esc(b)}</button>`).join(''):'';
+ const f=P.filter(p=>(cat==='All'||p.category===cat)&&(brand==='All'||p.brand===brand)&&(p.name+' '+p.category).toLowerCase().includes(q));
+ $('#list').innerHTML=f.length?f.map(pc).join(''):(P.length?'':'<div class="msg">No products yet.</div>');
+ $('#none').hidden=!(q&&!f.length);
+ const lines=cartLines(),n=lines.reduce((s,l)=>s+l.qty,0);{const bb=$('#bar');bb.hidden=!n;bb.style.display=n?'':'none'}$('#cnt').textContent=n+' item'+(n>1?'s':'');{const st=lines.reduce((s,l)=>s+l.qty*l.price,0),r=rdis(st);$('#tot').innerHTML=(r?`<s class="mrp">${money(st)}</s> `:'')+money(st-r)};
+}
+function cartLines(){return Object.entries(cart).map(([k,qty])=>{const[t,id]=k.split(':');const o=(t==='p'?P:B).find(x=>x.id===id);return o?{k,t,id,qty,name:o.name,price:o.price,o}:null}).filter(Boolean)}
+const maxQty=l=>l.t==='p'?l.o.stock:99;
+$('#q').oninput=e=>{q=e.target.value.trim().toLowerCase();draw()};
+document.addEventListener('click',e=>{const t=e.target;if(t.closest('[data-ref]'))copyRef();
+ if(t.dataset.cat){cat=t.dataset.cat;draw()}
+ if(t.dataset.brand){brand=t.dataset.brand;draw()}
+ const ge=t.closest('[data-goal]');if(ge){goal=ge.dataset.goal||null;draw();if(goal)$('#gv').scrollIntoView({behavior:'smooth'})}
+ if(t.dataset.g)openG(t.dataset.g);if(t.dataset.gc||t.closest('#gdlg [data-add]'))$('#gdlg').close();
+ if(t.dataset.add){const k=t.dataset.add;cart[k]=(cart[k]||0)+1;const l=cartLines().find(x=>x.k===k);if(l&&cart[k]>maxQty(l))cart[k]=maxQty(l);draw()}
+ if(t.dataset.inc){const k=t.dataset.inc,l=cartLines().find(x=>x.k===k),d=+t.dataset.d;cart[k]=Math.min(maxQty(l),cart[k]+d);if(cart[k]<=0)delete cart[k];draw();cartView()}
+ if(t.dataset.rq)openRq(q);if(t.dataset.rc)$('#rdlg').close();if(t.closest('#bar'))cartView();if(t.dataset.close)$('#dlg').close()});
+const calc=sub=>{if(!coupon)return{dis:0,free:null,msg:''};if(sub<(coupon.min||0))return{dis:0,free:null,msg:`Add Rs ${coupon.min-sub} more to use ${coupon.code}`};
+ if(coupon.type==='amount')return{dis:Math.min(coupon.value,sub),free:null,msg:`Code ${coupon.code}: Rs ${coupon.value} off`};
+ if(coupon.type==='item'){const f=P.find(p=>p.id===coupon.itemId&&p.stock>0);return{dis:0,free:f||null,msg:f?`Code ${coupon.code}: free item added`:'Free item is out of stock'}}
+ return{dis:Math.round(sub*coupon.value/100),free:null,msg:`Code ${coupon.code}: ${coupon.value}% off`}};
+const pdis=r=>usePts&&pts>0?Math.min(Math.round(pts*(S.pointValue||1)),r):0;
+async function loadPts(){const el=$('#co')?.elements.phone;if(!el||!$('#lp'))return;const k=el.value.replace(/\D/g,'').slice(-10);pts=0;if(REF()&&k.length>=8){let o=false;try{o=(await getDoc(doc(db,'customers',k))).exists()}catch{}if(o!==oldCust){oldCust=o;draw();cartView();return}}
+ if(k.length>=8&&S.pointValue>0)try{const d=await getDoc(doc(db,'loyalty',k));pts=d.exists()?(d.data().points||0):0}catch{}
+ if(!$('#lp'))return;$('#lp').innerHTML=pts>0?`<label class="row"><input type="checkbox" id="up" style="width:auto" ${usePts?'checked':''}><span>Use my ${pts} points (−${money(Math.round(pts*(S.pointValue||1)))})</span></label>`:'';const u=$('#up');if(u)u.onchange=e=>{usePts=e.target.checked;cartView()}}
+function cartView(){const L=cartLines();if(!L.length){$('#dlg').close();return}
+ const sub=L.reduce((s,l)=>s+l.qty*l.price,0),{dis,free,msg}=calc(sub),pd=pdis(sub-dis),rd=rdis(sub-dis-pd);
+ $('#cartBox').innerHTML=`<h2>Your cart</h2>${L.map(l=>`<div class="row"><span>${esc(l.name)}<br><span class="mut">${money(l.price)}</span></span><button class="ghost" data-inc="${l.k}" data-d="-1">−</button><b>${l.qty}</b><button class="ghost" data-inc="${l.k}" data-d="1">+</button></div>`).join('')}
+ <div class="row"><input id="cc" placeholder="Discount code" value="${esc(coupon?.code||'')}" autocapitalize="characters"><button type="button" class="ghost" id="ca">Apply</button></div><p class="mut" id="cm">${esc(msg)}</p>${free?`<p class="price">+ FREE: ${esc(free.name)}</p>`:''}<p class="price">${rd?`<span class="mut">Friend referral: Rs ${rd} off applied</span><br>`:''}${!rd&&REF()&&oldCust?'<span class="mut">Referral offer is only for new customers</span><br>':''}${dis+pd+rd?`Discount −${money(dis+pd+rd)} · `:''}Total ${dis+pd+rd?`<s class="mrp">${money(sub)}</s> `:''}${money(sub-dis-pd-rd)}</p>
+ <form id="co"><input name="name" placeholder="Full name" required maxlength="100" value="${esc(U().name)}" autocomplete="name"><br><br><input name="phone" placeholder="Phone" required maxlength="30" value="${esc(U().phone)}" autocomplete="tel"><br><br><textarea name="address" placeholder="Delivery address" required maxlength="300">${esc(U().address)}</textarea><textarea name="notes" placeholder="Notes (optional)" maxlength="500"></textarea>
+ <div class="row"><button type="button" class="ghost" data-close="1">Close</button><button class="btn" id="po">Place Order</button></div><div id="lp"></div><p class="mut">Your details are saved on this phone for next time. <a href="#" id="clr">Clear</a></p><p class="err" id="ce"></p></form>`;
+ $('#dlg').showModal();$('#co').onsubmit=place;loadPts();$('#co').elements.phone.onchange=loadPts;$('#ca').onclick=()=>{const c=CP.find(x=>x.code===$('#cc').value.trim().toUpperCase());coupon=c||null;if(c)cartView();else $('#cm').textContent='Invalid code'};$('#co').oninput=e=>{if(['name','phone','address'].includes(e.target.name))saveU({[e.target.name]:e.target.value})};
+ $('#clr').onclick=e=>{e.preventDefault();try{localStorage.removeItem('datia_user')}catch{}$('#co').querySelectorAll('input,textarea').forEach(i=>i.value='')}}
+async function place(e){e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),L=cartLines(),btn=$('#po');
+ if(!S.whatsapp){$('#ce').textContent='Store WhatsApp number is not set yet.';return}
+ btn.disabled=true;btn.textContent='Placing…';
+ try{const ref=doc(collection(db,'orders')),no=ref.id.slice(0,8).toUpperCase(),need={};
+  const items=L.map(l=>{if(l.t==='p')need[l.id]=(need[l.id]||0)+l.qty;else(l.o.items||[]).forEach(i=>need[i.pid]=(need[i.pid]||0)+i.qty*l.qty);return{name:l.name,qty:l.qty,price:l.price}});
+  const fr=calc(L.reduce((s,l)=>s+l.qty*l.price,0)).free;if(fr){items.push({name:fr.name+' (FREE)',qty:1,price:0});need[fr.id]=(need[fr.id]||0)+1}
+  for(const[id,n]of Object.entries(need)){const p=P.find(x=>x.id===id);if(!p||p.stock<n)throw new Error('Not enough stock for '+(p?.name||'an item'))}
+  const ck=String(f.phone).replace(/\D/g,'').slice(-10);let old=false;if(ck.length>=8)try{old=(await getDoc(doc(db,'customers',ck))).exists()}catch{}oldCust=old;
+  const sub=L.reduce((s,l)=>s+l.qty*l.price,0),{dis}=calc(sub),pd=pdis(sub-dis),rd=rdis(sub-dis-pd),total=sub-dis-pd-rd,b=writeBatch(db);
+  b.set(ref,{...f,items,total,discount:dis+pd+rd,ref:rd?REF():'',pointsUsed:pd?Math.ceil(pd/(S.pointValue||1)):0,coupon:coupon?coupon.code:'',status:'New',orderNo:no,createdAt:serverTimestamp()});
+  if(!old&&ck.length>=8)b.set(doc(db,'customers',ck),{createdAt:serverTimestamp()});
+  for(const[id,n]of Object.entries(need))b.update(doc(db,'products',id),{stock:increment(-n),sold:increment(n)});
+  await b.commit();if(rd)try{localStorage.setItem('datia_refused','1')}catch{}saveU({name:f.name,phone:f.phone,address:f.address});
+  wa(`New order from ${S.storeName}\nOrder ID: ${no}\nName: ${f.name}\nPhone: ${f.phone}\nAddress: ${f.address}\nNotes: ${f.notes||'-'}\n\n${items.map(i=>`${i.qty} x ${i.name} = ${money(i.qty*i.price)}`).join('\n')}${dis+pd?`\nDiscount${coupon?' ('+coupon.code+')':''}: -${money(dis+pd)}`:''}\n\nTotal: ${money(total)}`);
+  cart={};coupon=null;usePts=false;$('#dlg').close();draw();alert('Order placed! ID: '+no)}
+ catch(er){$('#ce').textContent=er.message||'Could not place order. Try again.';btn.disabled=false;btn.textContent='Place Order'}}
+$('#req').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
+ try{await addDoc(collection(db,'requests'),{...f,createdAt:serverTimestamp()});wa(`Item request from ${S.storeName}\nName: ${f.name}\nPhone: ${f.phone}\nItem: ${f.item}`);saveU({name:f.name,phone:f.phone});$('#rdlg').close();e.target.elements.item.value=''}catch{alert('Could not send request.')}};
+const openRq=(item='')=>{const f=$('#req').elements,u=U();f.name.value=u.name||'';f.phone.value=u.phone||'';f.item.value=item;$('#rdlg').showModal()};
+const openG=id=>{const p=P.find(x=>x.id===id);if(!p)return;const im=[p.image,...(p.images||[])].filter(u=>url(u));
+ $('#gbox').innerHTML=`<div style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px">${im.map(u=>`<img src="${url(u)}" alt="" style="width:100%;flex:none;scroll-snap-align:center;border-radius:12px">`).join('')||'<div class="msg">No photo</div>'}</div>${im.length>1?'<p class="mut">Swipe for more photos</p>':''}<h2>${esc(p.name)}</h2><p>${priceH(p)}</p><div class="row"><button class="ghost" data-gc="1">Close</button><button class="btn" data-add="p:${p.id}" ${p.stock<=0?'disabled':''}>Add to cart</button></div>`;$('#gdlg').showModal()};
+$('#rqBtn').onclick=()=>openRq();if(location.hash==='#request')openRq();
+</script></body></html>
