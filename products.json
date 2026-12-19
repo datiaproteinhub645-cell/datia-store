@@ -1,9 +1,0 @@
-{"products":[
-{"name":"Whey Protein 1kg","category":"Protein","price":2499,"stock":20,"bestseller":true,"description":"24 g protein per scoop"},
-{"name":"Creatine Monohydrate 250g","category":"Performance","price":999,"stock":15},
-{"name":"Daily Multivitamin","category":"Vitamins","price":599,"stock":3},
-{"name":"Mass Gainer 3kg","category":"Gainers","price":2999,"stock":8},
-{"name":"Fat Burner","category":"Weight Loss","price":1299,"stock":0},
-{"name":"Omega-3 Fish Oil","category":"Vitamins","price":699,"stock":12},
-{"name":"Green Tea Extract","category":"Weight Loss","price":499,"stock":25}
-]}
