@@ -1,0 +1,1 @@
+{"name": "Datia Protein Hub", "short_name": "Protein Hub", "start_url": "./", "display": "standalone", "background_color": "#0b0c0e", "theme_color": "#ff5a1f", "icons": [{"src": "logo.png", "sizes": "160x160", "type": "image/png", "purpose": "any"}]}
