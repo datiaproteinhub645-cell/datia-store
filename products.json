@@ -1,0 +1,220 @@
+[
+  {
+    "name": "Whey Protein 1kg",
+    "category": "Protein",
+    "brand": "Sample Brand",
+    "price": 2499,
+    "mrp": 2999,
+    "badge": "Bestseller",
+    "bestseller": true,
+    "flavours": [
+      {
+        "name": "Chocolate",
+        "price": 2499,
+        "stock": 10,
+        "expiry": "2027-10-31"
+      },
+      {
+        "name": "Vanilla",
+        "price": 2499,
+        "stock": 8,
+        "expiry": "2027-10-31"
+      },
+      {
+        "name": "Strawberry",
+        "price": 2549,
+        "stock": 5,
+        "expiry": "2027-11-30"
+      },
+      {
+        "name": "Cookies and Cream",
+        "price": 2599,
+        "stock": 0,
+        "arrival": "2027-01-03",
+        "expiry": "2027-12-31"
+      },
+      {
+        "name": "Mango",
+        "price": 2549,
+        "stock": 4,
+        "expiry": "2027-11-30"
+      }
+    ]
+  },
+  {
+    "name": "Creatine Monohydrate 250g",
+    "category": "Creatine",
+    "brand": "Sample Brand",
+    "price": 899,
+    "mrp": 1099,
+    "badge": "Popular",
+    "bestseller": true,
+    "flavours": [
+      {
+        "name": "Unflavoured",
+        "price": 899,
+        "stock": 20,
+        "expiry": "2028-03-31"
+      },
+      {
+        "name": "Kiwi",
+        "price": 949,
+        "stock": 12,
+        "expiry": "2028-02-28"
+      },
+      {
+        "name": "Watermelon",
+        "price": 949,
+        "stock": 0,
+        "arrival": "2027-01-02",
+        "expiry": "2028-03-31"
+      },
+      {
+        "name": "Orange",
+        "price": 949,
+        "stock": 6,
+        "expiry": "2028-01-31"
+      },
+      {
+        "name": "Mango",
+        "price": 949,
+        "stock": 9,
+        "expiry": "2028-01-31"
+      },
+      {
+        "name": "Pineapple",
+        "price": 979,
+        "stock": 7,
+        "expiry": "2028-02-28"
+      },
+      {
+        "name": "Green Apple",
+        "price": 949,
+        "stock": 0,
+        "arrival": "2027-01-05",
+        "expiry": "2028-03-31"
+      },
+      {
+        "name": "Fruit Punch",
+        "price": 969,
+        "stock": 4,
+        "expiry": "2028-01-31"
+      },
+      {
+        "name": "Blueberry",
+        "price": 979,
+        "stock": 0,
+        "arrival": "2027-01-09",
+        "expiry": "2028-03-31"
+      },
+      {
+        "name": "Cola",
+        "price": 969,
+        "stock": 3,
+        "expiry": "2028-02-28"
+      }
+    ]
+  },
+  {
+    "name": "Pre-Workout 300g",
+    "category": "Pre-workout",
+    "brand": "Sample Brand",
+    "price": 1499,
+    "mrp": 1799,
+    "badge": "New",
+    "flavours": [
+      {
+        "name": "Fruit Punch",
+        "price": 1499,
+        "stock": 7,
+        "expiry": "2027-12-31"
+      },
+      {
+        "name": "Blue Raspberry",
+        "price": 1549,
+        "stock": 3,
+        "expiry": "2027-12-31"
+      },
+      {
+        "name": "Watermelon",
+        "price": 1549,
+        "stock": 0,
+        "arrival": "2027-01-04",
+        "expiry": "2028-01-31"
+      }
+    ]
+  },
+  {
+    "name": "BCAA 400g",
+    "category": "Amino acids",
+    "brand": "Sample Brand",
+    "price": 1199,
+    "mrp": 1399,
+    "flavours": [
+      {
+        "name": "Orange",
+        "price": 1199,
+        "stock": 6,
+        "expiry": "2027-11-30"
+      },
+      {
+        "name": "Lemon Lime",
+        "price": 1199,
+        "stock": 5,
+        "expiry": "2027-11-30"
+      },
+      {
+        "name": "Watermelon",
+        "price": 1249,
+        "stock": 0,
+        "arrival": "2027-01-06",
+        "expiry": "2027-12-31"
+      }
+    ]
+  },
+  {
+    "name": "Mass Gainer 3kg",
+    "category": "Gainers",
+    "brand": "Sample Brand",
+    "price": 2999,
+    "mrp": 3499,
+    "flavours": [
+      {
+        "name": "Chocolate",
+        "price": 2999,
+        "stock": 5,
+        "expiry": "2027-09-30"
+      },
+      {
+        "name": "Banana",
+        "price": 3049,
+        "stock": 3,
+        "expiry": "2027-09-30"
+      }
+    ]
+  },
+  {
+    "name": "Shaker 700ml",
+    "category": "Accessories",
+    "brand": "Sample Brand",
+    "price": 299,
+    "mrp": 399,
+    "stock": 40,
+    "badge": "Limited"
+  },
+  {
+    "name": "Gym Gloves",
+    "category": "Accessories",
+    "price": 449,
+    "stock": 15
+  },
+  {
+    "name": "Multivitamin 60 Tablets",
+    "category": "Vitamins",
+    "brand": "Sample Brand",
+    "price": 599,
+    "mrp": 749,
+    "stock": 25,
+    "expiry": "2028-02-28"
+  }
+]

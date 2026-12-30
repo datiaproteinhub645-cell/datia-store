@@ -1,13 +1,16 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b0c0e">
-<title>DATIA PROTEIN HUB</title><link rel="icon" id="fav" href="data:,"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Oswald:wght@500;700&family=Black+Ops+One&display=swap"><style>[hidden]{display:none!important}</style><link rel="stylesheet" href="style.css?v=4"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#07110E">
+<title>DATIA PROTEIN HUB</title><link rel="icon" id="fav" href="data:,"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Barlow:wght@400;500;600&family=Oswald:wght@500;700&family=Black+Ops+One&family=Fraunces:ital,wght@0,600;1,600&display=swap"><style>[hidden]{display:none!important}</style><link rel="stylesheet" href="style.css?v=11"></head><body>
 <div class="top"><div class="tk" id="tk"><span>Order in minutes on WhatsApp</span></div></div>
-<div class="brand"><a class="logo" href="index.html" id="logo"><span class="rl mono">D</span><span class="nm">DATIA PROTEIN HUB</span></a></div>
+<div class="brand"><a class="logo" href="index.html" id="logo"><span class="rl mono">D</span><span class="nm">DATIA PROTEIN HUB</span></a><span class="nl"><a href="#bento">Shop stacks</a><a href="#facts">Nutrition</a><a href="#products">All products</a></span><button class="cartb" data-cart="1">Cart <b data-cc>0</b></button></div>
 <nav class="navrow"><a class="rq" href="recipes.html">Recipes</a><button class="rq ref" data-ref="1" style="display:none">Refer a friend</button><button class="rq" data-again="1" style="display:none">Order again</button><button class="rq" data-sharestore="1">Share store</button><button class="rq" id="rqBtn">Request item</button></nav>
 <main>
-<section class="hero" id="hero"><div class="plate" aria-hidden="true"></div><img class="hc" id="hc" alt="" hidden><h1>Fuel your<br><em>next level.</em></h1><p>Genuine supplements, ready bundles and simple recipes. Order in minutes on WhatsApp.</p><a class="wbtn" href="#products">Shop now</a> <a class="wbtn ol" href="#goals">Shop by goal</a></section>
+<section class="hero" id="hero"><div class="plate" aria-hidden="true"></div><img class="hc" id="hc" alt="" hidden><div class="hcard" id="hcard" hidden></div><h1>Fuel your<br><em>next level.</em></h1><p>Genuine supplements, ready bundles and simple recipes. Order in minutes on WhatsApp.</p><div class="hbtn"><a class="wbtn" href="#bento">Shop the stacks</a> <a class="wbtn ol" href="#goals">Shop by goal</a></div></section>
 <div class="sale" id="sale" style="display:none"></div>
 <div class="gift" id="gift" hidden><div><b id="gT"></b><br><span class="mut">Taken off your total automatically. Valid on your first order only.</span></div></div>
+<div class="marq" id="marq"></div>
 <div class="trust"><span>Order on WhatsApp</span><span>Genuine supplements</span><span>Simple protein recipes</span></div>
+<section id="bento"><h2>Shop the stacks</h2><div class="bento" id="bentoG"></div></section>
+<section id="facts" style="display:none"><h2>Ingredient &amp; macro transparency</h2><div class="pills" id="ftabs"></div><div class="fbox" id="fbody"></div></section>
 <section class="calc"><h2>Protein calculator</h2><div class="row"><input id="pcw" type="number" inputmode="decimal" placeholder="Weight (kg)"><select id="pcg"><option value="2">Build muscle</option><option value="1.8">Lose fat</option><option value="1.4">Stay fit</option><option value="1.2">Beginner</option></select><button class="btn" data-calc="1">Calculate</button></div><p id="pcr" class="mut"></p></section>
 <section class="refer" style="display:none"><div><b id="rfT">Refer a friend, get Rs 50 off</b><span id="rfS">Your friend saves Rs 50 on their first order. You earn Rs 50 too.</span></div><button class="wbtn" data-ref="1">Copy invite link</button></section>
 <h2 id="goals" hidden>Shop by goal</h2><div class="gl" id="gl"></div><div id="gv"></div>
@@ -16,6 +19,7 @@
 <h2 id="products">All products</h2><div class="tabs" id="tabs"></div><div class="tabs" id="btabs"></div><div class="grid" id="list"><div class="msg">Loading…</div></div>
 <div id="none" class="msg" hidden>Can't find it? <button class="btn" data-rq="1">Request this item</button></div>
 </main>
+<section class="nl2"><h2>Get offers on WhatsApp</h2><p class="mut">New flavours and deals. No spam.</p><div class="row"><input id="nlp" type="tel" inputmode="numeric" placeholder="Your phone number"><button class="btn" data-nl="1">Join</button></div></section>
 <footer id="foot">DATIA PROTEIN HUB</footer>
 <div class="bar" id="bar" hidden style="display:none"><span id="cnt"></span><span id="tot"></span></div>
 <dialog id="gdlg"><div id="gbox"></div></dialog>
@@ -71,6 +75,19 @@ async function sendRev(pid){const n=$('#rvn').value.trim().slice(0,40),t=$('#rvt
  let photo='';try{if(f)photo=await shrink(f)}catch{$('#rvm').textContent='Could not read that photo.';return}
  try{await addDoc(collection(db,'reviews'),{pid,name:n,rating:+$('#rvr').value,text:t,...(photo?{photo}:{}),approved:false,createdAt:serverTimestamp()});$('#rdlg').close();toast('Thank you! Your review will show after approval.')}catch{$('#rvm').textContent='Could not send. Try again.'}}
 function calcP(){const w=parseFloat($('#pcw').value),g=parseFloat($('#pcg').value);if(!(w>0&&w<300)){$('#pcr').textContent='Enter your weight in kg.';return}const t=Math.round(w*g);$('#pcr').innerHTML=`Your daily protein target: <b>${t} g</b>. Food often gives about half of it, and one whey scoop is roughly 24 g. This is a general guide, not medical advice.<br><button class="btn" data-calcgo="1" style="margin-top:8px">Show protein products</button>`}
+const pick={};let factSel='',tkLast='';
+const factsOf=p=>String(p.facts||'').split(/[;\n]/).map(x=>x.trim()).filter(Boolean).map(x=>{const[l,v]=x.split('|');return{l:(l||'').trim(),v:(v||'').trim()}}).filter(x=>x.l&&x.v);
+function quickAdd(id,fe){const k='p:'+id+(fe?'~'+encodeURIComponent(fe):'');cart[k]=(cart[k]||0)+1;const l=cartLines().find(x=>x.k===k);if(!l){delete cart[k];return}if(cart[k]>maxQty(l))cart[k]=maxQty(l);if(cart[k]<=0){delete cart[k];toast('Out of stock');return}draw();toast('Added to cart')}
+const rank=a=>[...a].sort((x,y)=>(y.bestseller?1:0)-(x.bestseller?1:0)||(y.sold||0)-(x.sold||0));
+function renderHero(){const el=$('#hcard');if(!el)return;const p=rank(P.filter(x=>x.image))[0];if(!p){el.hidden=true;$('#hero')?.classList.remove('hasc');return}$('#hero')?.classList.add('hasc');el.hidden=false;
+ el.innerHTML=`<img src="${url(p.image)}" alt="${esc(p.name)}"><span class="tag">${esc(p.category||'')}</span><b class="hn">${esc(p.name)}</b>${priceH(p)}${factsOf(p).slice(0,3).map((x,i)=>`<span class="co c${i}"><b>${esc(x.v)}</b> ${esc(x.l)}</span>`).join('')}<button class="btn" data-quick="${p.id}">${flavs(p).length?'Choose flavour':'Add to cart'}</button>`}
+function renderBento(){const g=$('#bentoG');if(!g)return;const L=rank(P).slice(0,3);$('#bento').style.display=L.length?'':'none';
+ g.innerHTML=L.map(p=>{const F=flavs(p).slice(0,6);return`<div class="card bn">${p.image?`<img class="bimg" src="${url(p.image)}" alt="${esc(p.name)}">`:`<div class="ph bimg">${esc((p.name||'D')[0])}</div>`}<span class="tag">${esc(p.category||'')}</span><h3>${esc(p.name)}</h3>${priceH(p)}${F.length?`<div class="pills">${F.map(f=>`<button class="pill ${pick[p.id]===f.n?'on':''} ${f.s>0?'':'off'}" data-pill="${p.id}|${encodeURIComponent(f.n)}">${esc(f.n)}</button>`).join('')}</div>`:''}<button class="btn" data-quick="${p.id}">Quick add</button></div>`}).join('')}
+function renderFacts(){const sec=$('#facts');if(!sec)return;const L=P.filter(p=>factsOf(p).length);if(!L.length){sec.style.display='none';return}sec.style.display='';if(!L.some(p=>p.id===factSel))factSel=L[0].id;const p=L.find(x=>x.id===factSel);
+ $('#ftabs').innerHTML=L.map(x=>`<button class="pill ${x.id===factSel?'on':''}" data-fp="${x.id}">${esc(x.name)}</button>`).join('');$('#fbody').innerHTML=factsOf(p).map(x=>`<div class="frow"><span class="tag">${esc(x.l)}</span><b>${esc(x.v)}</b></div>`).join('')}
+function renderTicker(){const el=$('#marq');if(!el)return;const t=String(S.ticker||'GENUINE SUPPLEMENTS • ORDER ON WHATSAPP • MANY FLAVOURS • SIMPLE PROTEIN RECIPES');if(t===tkLast)return;tkLast=t;const h=t.split('•').map(x=>x.trim()).filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('');el.innerHTML=`<div class="mt">${h}${h}</div>`}
+const renderPrem=()=>{renderHero();renderBento();renderFacts();renderTicker()};
+async function joinOffers(){const ph=String($('#nlp').value).replace(/\D/g,'').slice(-10);if(ph.length<10){toast('Enter a valid 10 digit number');return}try{await addDoc(collection(db,'requests'),{name:'Offers signup',phone:ph,item:'OFFERS SIGNUP',createdAt:serverTimestamp()});$('#nlp').value='';toast('You are in. We will message you new offers.')}catch{toast('Could not save. Try again.')}}
 let ip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;const b=document.createElement('button');b.className='rq';b.textContent='Install app';b.onclick=()=>{ip.prompt();b.remove()};document.querySelector('.navrow')?.appendChild(b)});
 const RT=()=>S.referType==='pct'?RA()+'%':'Rs '+RA();
 const RW=()=>{const v=S.referReward;return v===''||v==null?RA():+v};
@@ -94,7 +111,7 @@ const wa=(t,n=S.whatsapp)=>window.open(`https://wa.me/${String(n).replace(/\D/g,
 onSnapshot(doc(db,'settings','main'),d=>{S={...S,...(d.data()||{})};saleTick();if($('#rfT')){$('#rfT').textContent=RA()>0?`Refer a friend, get ${RT()} off`:'Refer a friend';$('#rfS').textContent=`Your friend saves ${RT()} on their first order. You earn Rs ${RW()} too.`;{const on=RA()>0;$('.refer').style.display=on?'':'none';document.querySelectorAll('.rq.ref').forEach(b=>b.style.display=on?'':'none')}}document.title=S.storeName;tick(S.announce);{const hc=/^https:\/\/[^\s"'()]+$/.test(S.heroCut||'')?S.heroCut:'';if(hc)$('#hc').src=hc;$('#hc').hidden=!hc;$('#hero').classList.toggle('hasc',!!hc)}
  {const hs=String(S.heroUrl||'').split('\n').filter(u=>/^https:\/\/[^\s"'()]+$/.test(u));$('#hero').style.background=hs.length?`linear-gradient(90deg,#000e,#0005),url("${hs[Math.floor(heroPick*hs.length)]}") center/cover`:''}
  const l=S.logoUrl&&url(S.logoUrl);$('#logo').innerHTML=(l?`<img class="rl" src="${l}" alt="">`:`<span class="rl mono">${esc((S.storeName||'D')[0])}</span>`)+`<span class="nm">${esc(S.storeName)}</span>`;
- if(l)$('#fav').href=S.logoUrl;$('#foot').innerHTML=(l?`<img src="${l}" alt="" style="height:28px;vertical-align:middle"> `:'')+'© '+esc(S.storeName)+' · v4';draw()});
+ if(l)$('#fav').href=S.logoUrl;$('#foot').innerHTML=(l?`<img src="${l}" alt="" style="height:28px;vertical-align:middle"> `:'')+'© '+esc(S.storeName)+' · v11';draw()});
 onSnapshot(collection(db,'products'),s=>{P=s.docs.map(d=>({id:d.id,...d.data()}));draw()},e=>$('#list').innerHTML='<div class="msg err">Could not load products. Check config.js and rules.</div>');
 onSnapshot(collection(db,'bundles'),s=>{B=s.docs.map(d=>({id:d.id,...d.data()}));draw()});
 onSnapshot(collection(db,'coupons'),s=>{CP=s.docs.map(d=>({type:'percent',value:d.data().percent,min:0,...d.data()}))});
@@ -102,6 +119,7 @@ onSnapshot(collection(db,'goals'),s=>{G=s.docs.map(d=>({id:d.id,...d.data()}));d
 const pc=(p,extra='')=>{const out=p.stock<=0,low=!out&&p.stock<=(S.lowStock??5);
  return `<div class="card ${out?'out':''}">${out?'<span class="badge">Out of stock</span>':''}<img loading="lazy" src="${url(p.image)}" alt="${esc(p.name)}" data-g="${p.id}" style="cursor:pointer"><b data-g="${p.id}" style="cursor:pointer">${esc(p.name)}</b><span class="mut">${esc(p.category)}</span>${priceH(p)}${starH(p)}${flavs(p).length?'':expH(p.expiry)}${flavs(p).length?`<span class="fl" data-g="${p.id}">${flavs(p).length} flavours · from ${money(Math.min(...flavs(p).map(f=>f.p||p.price)))}</span>`:''}${low?`<span class="low">Only ${p.stock} left</span>`:''}<button class="btn" data-add="p:${p.id}" ${out?'disabled':''}>Add to cart</button></div>`};
 function draw(){
+ renderPrem();
  {const g=$('#gift');if(g){g.hidden=!refOk();$('#gT').textContent=`Your friend invited you: ${RT()} off`}}
  const best=[...P].filter(p=>p.stock>0&&(p.bestseller||p.sold>0)).sort((a,b)=>(b.bestseller?1:0)-(a.bestseller?1:0)||(b.sold||0)-(a.sold||0)).slice(0,6);
  $('#best').innerHTML=best.length?`<h2>Bestsellers</h2><div class="grid">${best.map(pc).join('')}</div>`:'';
@@ -115,12 +133,17 @@ function draw(){
  const f=P.filter(p=>(cat==='All'||p.category===cat)&&(brand==='All'||p.brand===brand)&&(p.name+' '+p.category).toLowerCase().includes(q));
  $('#list').innerHTML=f.length?f.map(pc).join(''):(P.length?'':'<div class="msg">No products yet.</div>');
  $('#none').hidden=!(q&&!f.length);
- const lines=cartLines(),n=lines.reduce((s,l)=>s+l.qty,0);{const bb=$('#bar');bb.hidden=!n;bb.style.display=n?'':'none'}$('#cnt').textContent=n+' item'+(n>1?'s':'');{const st=lines.reduce((s,l)=>s+l.qty*l.price,0),r=rdis(st)+xdis(st-rdis(st)).t;$('#tot').innerHTML=(r?`<s class="mrp">${money(st)}</s> `:'')+money(st-r)};
+ const lines=cartLines(),n=lines.reduce((s,l)=>s+l.qty,0);{const bb=$('#bar');bb.hidden=!n;bb.style.display=n?'':'none';document.querySelectorAll('[data-cc]').forEach(e=>e.textContent=n)}$('#cnt').textContent=n+' item'+(n>1?'s':'');{const st=lines.reduce((s,l)=>s+l.qty*l.price,0),r=rdis(st)+xdis(st-rdis(st)).t;$('#tot').innerHTML=(r?`<s class="mrp">${money(st)}</s> `:'')+money(st-r)};
 }
 function cartLines(){return Object.entries(cart).map(([k,qty])=>{const[t,x]=k.split(':'),[id,fe]=x.split('~'),o=(t==='p'?P:B).find(y=>y.id===id);if(!o)return null;let name=o.name,price=o.price,img=o.image,fv='';if(fe){const f=flavs(o).find(z=>z.n===decodeURIComponent(fe));if(f){fv=f.n;name=o.name+' - '+f.n;price=f.p||o.price;img=f.img||o.image}}return{k,t,id,qty,name,price,o,fv,img}}).filter(Boolean)}
 const maxQty=l=>l.t==='p'?l.o.stock:99;
 $('#q').oninput=e=>{q=e.target.value.trim().toLowerCase();draw()};
 document.addEventListener('click',e=>{const t=e.target;if(t.closest('[data-ref]'))copyRef();{const gv=t.dataset?.g;if(gv)trackView(gv)}
+ if(t.closest('[data-cart]')){cartView();return}
+ {const q=t.dataset?.quick;if(q){const p=P.find(x=>x.id===q);if(p){if(flavs(p).length){const f=flavs(p).find(z=>z.n===pick[q]);if(f&&f.s>0)quickAdd(q,f.n);else openF(p)}else quickAdd(q)}return}}
+ {const pl=t.dataset?.pill;if(pl){const[i,n]=pl.split('|');pick[i]=decodeURIComponent(n);renderBento();return}}
+ {const fp=t.dataset?.fp;if(fp){factSel=fp;renderFacts();return}}
+ if(t.dataset?.nl){joinOffers();return}
  if(t.dataset?.again!==undefined){reorder();return}
  {const x=t.dataset?.rv;if(x){openRev(x);return}}
  {const x=t.dataset?.rvs;if(x){sendRev(x);return}}
@@ -180,4 +203,12 @@ const openRq=(item='')=>{const f=$('#req').elements,u=U();f.name.value=u.name||'
 const openG=id=>{const p=P.find(x=>x.id===id);if(!p)return;const im=[p.image,...(p.images||[])].filter(u=>url(u));
  $('#gbox').innerHTML=`<div style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px">${im.map(u=>`<img src="${url(u)}" alt="" style="width:100%;flex:none;scroll-snap-align:center;border-radius:12px">`).join('')||'<div class="msg">No photo</div>'}</div>${im.length>1?'<p class="mut">Swipe for more photos</p>':''}<h2>${esc(p.name)}</h2><p>${priceH(p)}</p>${flavs(p).length?'':expH(p.expiry)}${flavH(p)}${revH(p)}<div class="row"><button class="ghost" data-gc="1">Close</button><button class="ghost" data-share="${p.id}">Share</button><button class="btn" data-add="p:${p.id}" ${p.stock<=0?'disabled':''}>Add to cart</button></div>`;$('#gdlg').showModal()};
 $('#rqBtn').onclick=()=>openRq();if(location.hash==='#request')openRq();
-</script></body></html>
+</script><nav class="dock" id="dock"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#goals">Goals</a><a href="#nutrition">Nutrition</a><a href="#offers">Offers</a></nav>
+<script>(()=>{const M={home:'#hero,#sale,#gift,#marq,.trust,#bento',shop:'#best,#bundles,#tabs,#btabs,#list',goals:'#gl,#gv',nutrition:'#facts,.calc',offers:'.refer,.nl2'};
+const main=document.querySelector('main'),page=new Map;[...main.children].forEach(el=>{for(const[k,s]of Object.entries(M))if(el.matches(s)||el.querySelector(s))page.set(el,k)});
+const go=()=>{const h=location.hash.slice(1),t=h&&document.getElementById(h),top=t&&[...page.keys()].find(e=>e.contains(t)),k=M[h]?h:top?page.get(top):h==='products'?'shop':'home';
+[...main.children].forEach(el=>el.classList.toggle('pg-off',(page.get(el)||'shop')!==k));
+document.querySelectorAll('#dock a').forEach(a=>a.classList.toggle('on',a.hash==='#'+k));if(t&&!M[h])t.scrollIntoView();else scrollTo(0,0)};
+addEventListener('hashchange',go);go();
+document.addEventListener('click',e=>{if(e.target.dataset.calcgo)location.hash='shop'},true)})()</script>
+</body></html>
