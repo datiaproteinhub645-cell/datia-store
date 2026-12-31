@@ -74,3 +74,12 @@ html,body{overscroll-behavior-y:none}
 main{transition:translate .5s cubic-bezier(.2,1.6,.4,1)}
 .card{scale:1 var(--st,1);transition:scale .5s cubic-bezier(.2,1.6,.4,1),transform .2s,box-shadow .2s}
 .pulling main,.pulling .card{transition:none}
+/* scrolling strip was hidden by an older style */
+#marq.marq{display:block!important}
+#marq .mt{display:flex;width:max-content;gap:var(--s4);padding-block:var(--s2);white-space:nowrap;animation:marq 24s linear infinite}
+#marq .mt span{color:var(--acc);font-weight:600}
+@keyframes marq{to{transform:translateX(calc(-50% - var(--s4)/2))}}
+@media(prefers-reduced-motion:reduce){#marq .mt{animation:none;flex-wrap:wrap;width:auto;white-space:normal;justify-content:center}#marq span:nth-child(n+6){display:none}}
+/* centre the hero card on phones; no background bands */
+@media(max-width:819px){.hero.hero.hasc{padding-inline:var(--s3)!important}}
+body::before{display:none}
